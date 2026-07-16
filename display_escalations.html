@@ -11,7 +11,7 @@
 {% block widget_content %}
   <!-- Main Start Block -->
   <!-- File: display_escalations.html
-  Copyright (c) 2016-2025 Splunk Inc.
+  Copyright (c) 2016-2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -91,7 +91,7 @@ and limitations under the License.
             <tr>
               <td class="widget-td">
                 <a href="javascript:;"
-                   onclick="context_menu(this, [{'contains': ['pagerduty escalation id'], 'value': '{{ policy.id }}' }],  0, {{ container.id }}, null, false);">
+                   onclick="context_menu(this, [{'contains': ['pagerduty escalation id'], 'value': '{{ policy.id|escapejs }}' }],  0, {{ container.id }}, null, false);">
                   {{ policy.id }}&nbsp;
                   <span class="fa fa-caret-down" style="font-size: smaller;"></span>
                 </a>
@@ -102,7 +102,7 @@ and limitations under the License.
                   {% for team in policy.teams %}
                     <span class="glyphicon glyphicon-dot"></span>&nbsp;
                     <a href="javascript:;"
-                       onclick="context_menu(this, [{'contains': ['pagerduty team id'], 'value': '{{ team.id }}' }],  0, {{ container.id }}, null, false);">
+                       onclick="context_menu(this, [{'contains': ['pagerduty team id'], 'value': '{{ team.id|escapejs }}' }],  0, {{ container.id }}, null, false);">
                       {{ team.id }}
                       &nbsp;
                       <span class="fa fa-caret-down" style="font-size: smaller;"></span>
@@ -119,7 +119,7 @@ and limitations under the License.
                     {% for target in er.targets %}
                       <span class="glyphicon glyphicon-dot"></span>&nbsp;
                       <a href="javascript:;"
-                         onclick="context_menu(this, [{'contains': ['pagerduty user id'], 'value': '{{ target.id }}' }],  0, {{ container.id }}, null, false);">
+                         onclick="context_menu(this, [{'contains': ['pagerduty user id'], 'value': '{{ target.id|escapejs }}' }],  0, {{ container.id }}, null, false);">
                         {{ target.id }}
                         &nbsp;
                         <span class="fa fa-caret-down" style="font-size: smaller;"></span>

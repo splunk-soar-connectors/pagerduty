@@ -1,9 +1,9 @@
 # PagerDuty
 
-Publisher: Splunk Community \
-Connector Version: 3.0.0 \
-Product Vendor: PagerDuty \
-Product Name: PagerDuty \
+Publisher: Splunk Community <br>
+Connector Version: 3.0.0 <br>
+Product Vendor: PagerDuty <br>
+Product Name: PagerDuty <br>
 Minimum Product Version: 6.2.2
 
 This app integrates with PagerDuty to implement investigative and ticketing actions
@@ -21,21 +21,21 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Test connection to PagerDuty to validate supplied API key \
-[list teams](#action-list-teams) - Get list of teams configured on PagerDuty \
-[list oncalls](#action-list-oncalls) - Get list of oncalls on PagerDuty \
-[list services](#action-list-services) - Get list of available services on PagerDuty \
-[list users](#action-list-users) - Get list of users on PagerDuty \
-[list policies](#action-list-policies) - Get list of escalation policies on PagerDuty \
-[create incident](#action-create-incident) - Create an incident on PagerDuty \
-[get oncall user](#action-get-oncall-user) - Get list of users for a specific escalation policy \
+[test connectivity](#action-test-connectivity) - Test connection to PagerDuty to validate supplied API key <br>
+[list teams](#action-list-teams) - Get list of teams configured on PagerDuty <br>
+[list oncalls](#action-list-oncalls) - Get list of oncalls on PagerDuty <br>
+[list services](#action-list-services) - Get list of available services on PagerDuty <br>
+[list users](#action-list-users) - Get list of users on PagerDuty <br>
+[list policies](#action-list-policies) - Get list of escalation policies on PagerDuty <br>
+[create incident](#action-create-incident) - Create an incident on PagerDuty <br>
+[get oncall user](#action-get-oncall-user) - Get list of users for a specific escalation policy <br>
 [get user info](#action-get-user-info) - Get information on a particular user
 
 ## action: 'test connectivity'
 
 Test connection to PagerDuty to validate supplied API key
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -50,7 +50,7 @@ No Output
 
 Get list of teams configured on PagerDuty
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -81,7 +81,7 @@ action_result.data.\*.type | string | | team |
 
 Get list of oncalls on PagerDuty
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -121,7 +121,7 @@ action_result.data.\*.schedule.html_url | string | `url` | https://test.pagerdut
 
 Get list of available services on PagerDuty
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -188,7 +188,7 @@ action_result.data.\*.updated_at | string | | |
 
 Get list of users on PagerDuty
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 To get a list of users in a certain team (or teams) add a comma-separated list of team IDs to the <b>team_ids</b> parameter.
@@ -246,7 +246,7 @@ action_result.data.\*.type | string | | user |
 
 Get list of escalation policies on PagerDuty
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Results can be filtered based in user IDs and team IDs<br><br>To filter on user IDs, add a comma-separated list to the <b>user_ids</b> parameter. The results will include all escalation policies that apply to any user in the list.<br><br>To filter on team IDs, add a comma-separated list to the <b>team_ids</b> parameter. The results will include all escalation policies that apply to any team in the list.
@@ -330,7 +330,7 @@ action_result.data.\*.on_call_handoff_notifications | string | | |
 
 Create an incident on PagerDuty
 
-Type: **generic** \
+Type: **generic** <br>
 Read only: **False**
 
 The <b>email</b> parameter may be required to create an incident depending on the configuration of the PagerDuty instance.<br><br>Either the <b>escalation_id</b> or the <b>assignee_id</b> parameter can be used to provide notification and assignment settings to the incident. If neither is provided, the default escalation policy on the PagerDuty system will be used.<br><br>If both are provided, the <b>escalation_id</b> will be used.
@@ -426,7 +426,7 @@ action_result.data.\*.incident.assigned_via | string | | |
 
 Get list of users for a specific escalation policy
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Finds the list of users associated with the <b>escalation_id</b>.
@@ -497,7 +497,7 @@ action_result.data.\*.schedule.html_url | string | `url` | https://test.pagerdut
 
 Get information on a particular user
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Finds name, email, and all other information on a given <b>user_id</b>.
@@ -554,7 +554,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
