@@ -1,6 +1,6 @@
 # File: pagerduty_connector.py
 #
-# Copyright (c) 2016-2025 Splunk Inc.
+# Copyright (c) 2016-2026 Splunk Inc.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -191,7 +191,7 @@ class PagerDutyConnector(BaseConnector):
         except Exception as e:
             return RetVal2(result.set_status(phantom.APP_ERROR, "REST Api to server failed", e), None)
 
-        ret_val, status_code, resp_type, resp_data = self._parse_response(result, r)
+        ret_val, _status_code, _resp_type, resp_data = self._parse_response(result, r)
 
         # Any http or parsing error is handled by the _parse_response function
         if phantom.is_fail(ret_val):
@@ -204,7 +204,7 @@ class PagerDutyConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         params = {"limit": 1}
-        ret_val, resp_data = self._make_rest_call("/incidents", action_result, params)
+        ret_val, _resp_data = self._make_rest_call("/incidents", action_result, params)
 
         if phantom.is_fail(ret_val):
             self.save_progress(action_result.get_message())
