@@ -1,3 +1,3 @@
 **Unreleased**
 
-* Updated development tooling. (PAPP-37994)
+* Escaped widget values embedded in JavaScript string contexts. (PAPP-37994)
