@@ -66,7 +66,9 @@ class PagerDutyConnector(BaseConnector):
             if input_str and self._python_version < 3:
                 input_str = UnicodeDammit(input_str).unicode_markup.encode("utf-8")
         except:
-            self.debug_print("Error occurred while handling python 2to3 compatibility for the input string")
+            self.debug_print(
+                "Error occurred while handling python 2to3 compatibility for the input string"
+            )
 
         return input_str
 
@@ -75,11 +77,16 @@ class PagerDutyConnector(BaseConnector):
         try:
             self._python_version = int(sys.version_info[0])
         except:
-            return self.set_status(phantom.APP_ERROR, "Error occurred while getting the Phantom server's Python major version.")
+            return self.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while getting the Phantom server's Python major version.",
+            )
 
         config = self.get_config()
 
-        self._rest_url = self._handle_py_ver_compat_for_input_str(config[PAGERDUTY_JSON_BASEURL].rstrip("/"))
+        self._rest_url = self._handle_py_ver_compat_for_input_str(
+            config[PAGERDUTY_JSON_BASEURL].rstrip("/")
+        )
         api_key = config[PAGERDUTY_API_KEY]
 
         self._headers = {
@@ -125,18 +132,26 @@ class PagerDutyConnector(BaseConnector):
             if error:
                 if error.get("code", -1) == 2016:
                     return RetVal4(
-                        result.set_status(phantom.APP_ERROR, "The email parameter is required to create incidents on this PagerDuty instance"),
+                        result.set_status(
+                            phantom.APP_ERROR,
+                            "The email parameter is required to create incidents on this PagerDuty instance",
+                        ),
                         None,
                         None,
                         None,
                     )
 
                 error_message = "message: {}, code: {}, details: {}".format(
-                    error.get("message", "None"), error.get("code", "None"), "\n".join(error.get("errors", []))
+                    error.get("message", "None"),
+                    error.get("code", "None"),
+                    "\n".join(error.get("errors", [])),
                 )
 
                 return RetVal4(
-                    result.set_status(phantom.APP_ERROR, f"Error detected, status_code: {r.status_code}, data: {error_message}"),
+                    result.set_status(
+                        phantom.APP_ERROR,
+                        f"Error detected, status_code: {r.status_code}, data: {error_message}",
+                    ),
                     None,
                     None,
                     None,
@@ -181,7 +196,12 @@ class PagerDutyConnector(BaseConnector):
         request_func = getattr(requests, method)
 
         if not request_func:
-            return RetVal2(result.set_status(phantom.APP_ERROR, f"Invalid method call: {method} for requests module"), None)
+            return RetVal2(
+                result.set_status(
+                    phantom.APP_ERROR, f"Invalid method call: {method} for requests module"
+                ),
+                None,
+            )
 
         if data is not None:
             data = json.dumps(data)
@@ -189,7 +209,9 @@ class PagerDutyConnector(BaseConnector):
         try:
             r = request_func(url, headers=headers, params=params, data=data)
         except Exception as e:
-            return RetVal2(result.set_status(phantom.APP_ERROR, "REST Api to server failed", e), None)
+            return RetVal2(
+                result.set_status(phantom.APP_ERROR, "REST Api to server failed", e), None
+            )
 
         ret_val, _status_code, _resp_type, resp_data = self._parse_response(result, r)
 
@@ -231,7 +253,9 @@ class PagerDutyConnector(BaseConnector):
             ret_val, resp_json = self._make_rest_call(endpoint, action_result)
 
             if phantom.is_fail(ret_val):
-                return action_result.set_status(phantom.APP_ERROR, f"Error while getting the {set_name}")
+                return action_result.set_status(
+                    phantom.APP_ERROR, f"Error while getting the {set_name}"
+                )
 
             if resp_json.get(set_name):
                 result_list.extend(resp_json[set_name])
@@ -403,15 +427,22 @@ class PagerDutyConnector(BaseConnector):
         }
 
         if "escalation_id" in param:
-            body["incident"]["escalation_policy"] = {"id": param["escalation_id"], "type": "escalation_policy"}
+            body["incident"]["escalation_policy"] = {
+                "id": param["escalation_id"],
+                "type": "escalation_policy",
+            }
         if "assignee_id" in param:
-            body["incident"]["assignments"] = [{"assignee": {"id": param["assignee_id"], "type": "user"}}]
+            body["incident"]["assignments"] = [
+                {"assignee": {"id": param["assignee_id"], "type": "user"}}
+            ]
 
         headers = {}
         if "email" in param:
             headers["From"] = param["email"]
 
-        ret_val, resp_data = self._make_rest_call("/incidents", action_result, data=body, headers=headers, method="post")
+        ret_val, resp_data = self._make_rest_call(
+            "/incidents", action_result, data=body, headers=headers, method="post"
+        )
 
         if phantom.is_fail(ret_val):
             self.debug_print("Action 'create incident' failed")
@@ -419,7 +450,9 @@ class PagerDutyConnector(BaseConnector):
 
         action_result.add_data(resp_data)
 
-        action_result.update_summary({"incident_key": resp_data.get("incident", {}).get("incident_key", "Unknown")})
+        action_result.update_summary(
+            {"incident_key": resp_data.get("incident", {}).get("incident_key", "Unknown")}
+        )
 
         return action_result.set_status(phantom.APP_SUCCESS)
 
@@ -447,7 +480,9 @@ class PagerDutyConnector(BaseConnector):
             except KeyError as e:
                 return action_result.set_status(phantom.APP_ERROR, "No user id in response", e)
 
-            ret_val, resp_data_user = self._make_rest_call(f"/users/{user_id}", action_result, params={})
+            ret_val, resp_data_user = self._make_rest_call(
+                f"/users/{user_id}", action_result, params={}
+            )
 
             if phantom.is_fail(ret_val):
                 self.debug_print("Action 'get oncall users' failed")
