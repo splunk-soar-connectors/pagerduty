@@ -25,7 +25,7 @@ from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
 # Imports local to this App
-from pagerduty_consts import *
+import pagerduty_consts as consts
 
 
 class RetVal4(tuple):
@@ -85,9 +85,9 @@ class PagerDutyConnector(BaseConnector):
         config = self.get_config()
 
         self._rest_url = self._handle_py_ver_compat_for_input_str(
-            config[PAGERDUTY_JSON_BASEURL].rstrip("/")
+            config[consts.PAGERDUTY_JSON_BASEURL].rstrip("/")
         )
-        api_key = config[PAGERDUTY_API_KEY]
+        api_key = config[consts.PAGERDUTY_API_KEY]
 
         self._headers = {
             "Authorization": f"Token token={api_key}",
@@ -265,7 +265,7 @@ class PagerDutyConnector(BaseConnector):
             if not resp_json.get("more"):
                 break
             else:
-                offset = offset + PAGERDUTY_DEFAULT_LIMIT
+                offset = offset + consts.PAGERDUTY_DEFAULT_LIMIT
 
         return result_list
 
