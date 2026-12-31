@@ -1,7 +1,7 @@
 # PagerDuty
 
 Publisher: Splunk Community <br>
-Connector Version: 3.0.1 <br>
+Connector Version: 3.1.0 <br>
 Product Vendor: PagerDuty <br>
 Product Name: PagerDuty <br>
 Minimum Product Version: 7.0.0
