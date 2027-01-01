@@ -65,7 +65,7 @@ class PagerDutyConnector(BaseConnector):
         try:
             if input_str and self._python_version < 3:
                 input_str = UnicodeDammit(input_str).unicode_markup.encode("utf-8")
-        except:
+        except BaseException:
             self.debug_print(
                 "Error occurred while handling python 2to3 compatibility for the input string"
             )
@@ -76,7 +76,7 @@ class PagerDutyConnector(BaseConnector):
         # Fetching the Python major version
         try:
             self._python_version = int(sys.version_info[0])
-        except:
+        except BaseException:
             return self.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while getting the Phantom server's Python major version.",
@@ -120,7 +120,7 @@ class PagerDutyConnector(BaseConnector):
             # Try a json parse
             try:
                 resp_data = r.json()
-            except:
+            except BaseException:
                 result.set_status(
                     phantom.APP_ERROR,
                     f"Unable to parse response as a JSON status_code: {r.status_code}, data: {self._normalize_text(r.text)}",
