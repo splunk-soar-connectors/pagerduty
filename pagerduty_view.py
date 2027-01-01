@@ -1,4 +1,4 @@
-# File: pagerduty_view.py
+# This source file is pagerduty_view.py.
 #
 # Copyright (c) 2016-2026 Splunk Inc.
 #
@@ -14,7 +14,6 @@
 # and limitations under the License.
 #
 #
-# import json
 def get_ctx_result(result):
     ctx_result = {}
     param = result.get_param()

@@ -1,4 +1,4 @@
-# File: pagerduty_consts.py
+# This source file is pagerduty_consts.py.
 #
 # Copyright (c) 2016-2026 Splunk Inc.
 #
@@ -16,7 +16,6 @@ PAGERDUTY_JSON_BASEURL = "base_url"
 PAGERDUTY_API_KEY = "api_token"  # pragma: allowlist secret
 
 # Deprecated as of v2
-# PAGERDUTY_API_URI = "/api/v1"
 
 
 PAGERDUTY_ERR_QUERY = "PagerDuty query failed"

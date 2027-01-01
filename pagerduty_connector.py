@@ -1,4 +1,4 @@
-# File: pagerduty_connector.py
+# This source file is pagerduty_connector.py.
 #
 # Copyright (c) 2016-2026 Splunk Inc.
 #
